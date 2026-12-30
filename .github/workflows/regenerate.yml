@@ -1,0 +1,57 @@
+name: Regenerate client
+
+# Rebuilds generated/ from the published spec and commits it, without releasing.
+# Releases come from Refvoy's own pipeline, which also syncs src/; use this to
+# refresh the generated client by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Download spec
+        run: curl -fsSL https://raw.githubusercontent.com/refvoy/openapi/main/openapi.json -o openapi.json
+
+      - name: Run OpenAPI Generator (typescript-fetch)
+        uses: docker://openapitools/openapi-generator-cli:v7.27.0
+        with:
+          args: >-
+            generate
+            -i /github/workspace/openapi.json
+            -g typescript-fetch
+            -c /github/workspace/openapi-generator.yaml
+            -o /github/workspace/sdk-generated
+
+      - name: Replace generated/
+        run: |
+          rm -rf generated
+          cp -r sdk-generated generated
+          rm -rf sdk-generated openapi.json
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Build and test
+        run: |
+          npm ci
+          npm run build
+          npm run test
+
+      - name: Commit if changed
+        run: |
+          if [ -z "$(git status --porcelain -- generated)" ]; then
+            echo "generated/ is unchanged."
+            exit 0
+          fi
+          git config user.name "refvoy-ci"
+          git config user.email "ci@refvoy.com"
+          git add -A generated
+          git commit -m "chore(generated): regenerate client from the OpenAPI spec"
+          git push

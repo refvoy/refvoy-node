@@ -1,0 +1,78 @@
+{
+  "name": "@refvoy/node",
+  "version": "0.2.0",
+  "description": "Official Node.js SDK for Refvoy affiliate tracking: referral-link middleware for Next.js and server-side lead, sale and refund tracking.",
+  "license": "MIT",
+  "author": "Refvoy",
+  "homepage": "https://www.refvoy.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/refvoy/refvoy-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/refvoy/refvoy-node/issues"
+  },
+  "keywords": [
+    "refvoy",
+    "affiliate",
+    "affiliate-tracking",
+    "affiliate-software",
+    "referral",
+    "referral-tracking",
+    "partner-program",
+    "saas",
+    "stripe",
+    "nextjs",
+    "middleware",
+    "sdk",
+    "node",
+    "typescript",
+    "api"
+  ],
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./next": {
+      "types": "./dist/src/next.d.ts",
+      "default": "./dist/src/next.js"
+    },
+    "./api": {
+      "types": "./dist/generated/src/index.d.ts",
+      "default": "./dist/generated/src/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "lint": "tsc --noEmit",
+    "test": "jest"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "next": ">=14"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22",
+    "jest": "^30.0.0",
+    "next": "16.2.6",
+    "ts-jest": "^29.4.0",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

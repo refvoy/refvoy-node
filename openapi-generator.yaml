@@ -1,0 +1,18 @@
+# OpenAPI Generator config for @refvoy/node (typescript-fetch generator).
+# Used by CI to build generated/ from https://github.com/refvoy/openapi.
+# Reference: https://openapi-generator.tech/docs/generators/typescript-fetch
+generatorName: typescript-fetch
+
+npmName: "@refvoy/node"
+supportsES6: true
+typescriptThreePlus: true
+
+# Keep the tag prefix on operation ids (Ingest_recordClick) so request
+# interfaces stay unique across tags (IngestRecordClickRequest vs TrackRecordClickRequest).
+removeOperationIdPrefix: false
+prefixParameterInterfaces: false
+
+withInterfaces: false
+useSingleRequestParameter: true
+modelPropertyNaming: camelCase
+enumPropertyNaming: UPPERCASE

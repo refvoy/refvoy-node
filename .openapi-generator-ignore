@@ -1,0 +1,11 @@
+# Files listed here are never overwritten by openapi-generator.
+src/
+compat/
+package.json
+tsconfig.json
+tsconfig.build.json
+jest.config.js
+README.md
+LICENSE
+CONTRIBUTING.md
+.github/
