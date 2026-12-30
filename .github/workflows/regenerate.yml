@@ -32,7 +32,8 @@ jobs:
         run: |
           rm -rf generated
           cp -r sdk-generated generated
-          rm -rf sdk-generated openapi.json
+          # The generator container writes as root.
+          sudo rm -rf sdk-generated openapi.json
 
       - uses: actions/setup-node@v5
         with:
